@@ -1,0 +1,3 @@
+"use strict";
+const form=document.getElementById('loginForm'),msg=document.getElementById('message'),submit=document.getElementById('submit');
+form.addEventListener('submit',async event=>{event.preventDefault();submit.disabled=true;msg.textContent='Signing in…';try{const r=await fetch('/api/login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json','X-Unicorn-Request':'1'},body:JSON.stringify({username:form.elements.username.value,password:form.elements.password.value})});const d=await r.json();if(!r.ok)throw Error(d.error||'Sign in failed');location.replace('/dashboard.html')}catch(e){msg.textContent=e.message||'Could not connect. Check backend deployment.'}finally{submit.disabled=false}});
